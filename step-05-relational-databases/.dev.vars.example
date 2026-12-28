@@ -1,0 +1,7 @@
+# Copy to .dev.vars, which is git-ignored. Never commit a real value.
+# A random value of at least 32 characters.
+BETTER_AUTH_SECRET=replace-me-with-at-least-32-random-characters
+# The Neon connection string of your DEV branch, with connection pooling off.
+DATABASE_URL=postgresql://user:password@host/neondb?sslmode=require
+# The ID of your DEV branch, from its page in the Neon Console. The db: commands refuse any other branch.
+NEON_BRANCH_ID=br-your-branch-id

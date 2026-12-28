@@ -1,0 +1,44 @@
+{
+	"name": "learn-mcp-step-05",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"deploy:first": "node --env-file=.env.step-05 scripts/first-deploy.mjs",
+		"test": "vitest run",
+		"typecheck": "cf workers types && tsc",
+		"auth:schema": "npx auth@1.7.32 generate --config scripts/auth-schema.ts --yes --output migrations/0001_better_auth.sql",
+		"db:migrate:dev": "node --env-file=.dev.vars scripts/db.ts migrate",
+		"db:migrate:step": "node --env-file=.env.step-05 scripts/db.ts migrate",
+		"db:anomalies": "node --env-file=.dev.vars scripts/db.ts anomalies",
+		"db:seed:dev": "node --env-file=.dev.vars scripts/db.ts seed",
+		"db:seed:step": "node --env-file=.env.step-05 scripts/db.ts seed",
+		"migrate:local": "cf d1 migrations apply db535981-796e-407c-81ea-4305aae14aa1 --local",
+		"migrate:remote": "cf d1 migrations apply db535981-796e-407c-81ea-4305aae14aa1"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"dependencies": {
+		"@better-auth/cimd": "1.7.32",
+		"@better-auth/mcp": "1.7.32",
+		"@better-auth/oauth-provider": "1.7.32",
+		"@modelcontextprotocol/server": "2.6.0",
+		"agents": "0.38.1",
+		"better-auth": "1.7.32",
+		"pg": "8.23.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.3",
+		"@cloudflare/vitest-plugin": "1.13.2",
+		"@types/node": "24.19.5",
+		"@types/pg": "8.23.1",
+		"cf": "1.4.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.6",
+		"vitest": "5.1.2"
+	}
+}
