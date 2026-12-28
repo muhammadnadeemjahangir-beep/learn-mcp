@@ -4,17 +4,16 @@ Made by the work-checker skill (scripts/check.py). No AI: the same files always 
 
 **Read:** `step-05-relational-databases\README.md` (its Submission checklist); the files in `step-05-relational-databases`; git (tracked files, tags, changes); `npm run typecheck`, `npm test` and the architecture check; the live /mcp URL, called without signing in
 
-## Exceptions to look into (9)
+## Exceptions to look into (8)
 
 - [ ] NOTES.md: no `Practice:` line: step 22's scorer reads it (not graded)
-- [ ] NOTES.md: the reflection line on what you learned is missing or empty
-- [ ] NOTES.md: the reflection line on what you will learn next on your own is missing or empty
-- [ ] Git: no package-lock.json committed: pin versions
 - [ ] Secrets: looks like a Postgres connection string with a password: if it is real and was ever committed, rotate it, then remove it
 - [ ] Secrets: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it
 - [ ] Secrets: looks like a Postgres connection string with a password: if it is real and was ever committed, rotate it, then remove it
 - [ ] Secrets: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it
-- [ ] The live server (--live): it couldn't be reached (URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>): is it deployed, and is the URL in NOTES.md right? (If the computer running the check has no network access, this line says nothing about the server.)
+- [ ] Secrets: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it
+- [ ] The live server (--live): it answered HTTP 403, not 401: clients only start sign-in on a 401
+- [ ] The live server (--live): no `resource_metadata="…"` in the WWW-Authenticate header, so Claude and ChatGPT can't find where to sign in
 
 ## What the code checked
 
@@ -39,9 +38,9 @@ Made by the work-checker skill (scripts/check.py). No AI: the same files always 
 | A Route line (one route kept) | yes |
 | An Hours line with your hours | yes |
 | Practice answers line (`Practice: 1 B, 2 D, …`) | **no**: no `Practice:` line: step 22's scorer reads it (not graded) |
-| Reflection: what you learned | **no**: the reflection line on what you learned is missing or empty |
+| Reflection: what you learned | yes |
 | Reflection: what was hard and how you got past it | yes |
-| Reflection: what you will learn next on your own | **no**: the reflection line on what you will learn next on your own is missing or empty |
+| Reflection: what you will learn next on your own | yes |
 
 **Git**
 
@@ -53,9 +52,9 @@ Made by the work-checker skill (scripts/check.py). No AI: the same files always 
 | `.wrangler/` is not committed | yes |
 | `.cloudflare/` is not committed | yes |
 | `dist/` (build output) is not committed | yes |
-| A lockfile is committed | **no**: no package-lock.json committed: pin versions |
+| A lockfile is committed | yes |
 | Tag step-05-done | not checked: not tagged yet: tag the commit in GitHub Desktop once the step is finished |
-| Everything is committed | not checked: 26 changed or new file(s) not committed yet (review them in GitHub Desktop) |
+| Everything is committed | not checked: 8 changed or new file(s) not committed yet (review them in GitHub Desktop) |
 
 **Secrets**
 
@@ -64,6 +63,7 @@ Made by the work-checker skill (scripts/check.py). No AI: the same files always 
 | `step-05-relational-databases/.dev.vars` line 3 | **no**: looks like a Postgres connection string with a password: if it is real and was ever committed, rotate it, then remove it |
 | `step-05-relational-databases/.dev.vars` line 1 | **no**: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it |
 | `step-05-relational-databases/.env.step-05` line 2 | **no**: looks like a Postgres connection string with a password: if it is real and was ever committed, rotate it, then remove it |
+| `step-05-relational-databases/step-check-review.md` line 18 | **no**: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it |
 | `step-05-relational-databases/vitest.config.ts` line 31 | **no**: looks like a secret assigned in code or config: if it is real and was ever committed, rotate it, then remove it |
 
 **The bootcamp's stack and tenancy rules (AGENTS.md)**
@@ -94,13 +94,23 @@ Made by the work-checker skill (scripts/check.py). No AI: the same files always 
 | --- | --- |
 | `npm run typecheck` passes | yes |
 | `npm test` passes | yes |
-| `test` summary | yes: Test Files  2 passed (2) / Tests  73 passed (73) / Duration  34.68s (tests 62%, transform 32%, import 6%) |
+| `test` summary | yes: Test Files  2 passed (2) / Tests  73 passed (73) / Duration  23.80s (tests 65%, transform 29%, import 6%, worker 1%) |
 
 **The live server (--live)**
 
 | Check | Result |
 | --- | --- |
-| The live server answers at `https://learn-mcp-step-05.muhammadnadeemjahangir.workers.dev/mcp` | **no**: it couldn't be reached (URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>): is it deployed, and is the URL in NOTES.md right? (If the computer running the check has no network access, this line says nothing about the server.) |
+| The live server refuses a call without sign-in | yes |
+| It answers 401 without a token | **no**: it answered HTTP 403, not 401: clients only start sign-in on a 401 |
+| The 401 names its resource metadata (WWW-Authenticate) | **no**: no `resource_metadata="…"` in the WWW-Authenticate header, so Claude and ChatGPT can't find where to sign in |
+| It refuses a made-up token | yes |
+| Tools behind sign-in | not checked: the checker never signs in, so test them yourself in Claude and ChatGPT (your screenshots) |
+
+**Saved checker reports**
+
+| Check | Result |
+| --- | --- |
+| `step-05-relational-databases/step-check.md` is unedited | yes |
 
 
-Seal (lets `stepcheck` confirm this report is unedited): ca70e8b664de3e8b
+Seal (lets `stepcheck` confirm this report is unedited): b2e539ce86091b2b

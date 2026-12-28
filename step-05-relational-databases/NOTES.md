@@ -6,7 +6,7 @@ Hours: in class 0 · at home 7 · total 7
 
 ## What I built and how to run it
 
-(my words)
+I made an MCP app connecting Claude and ChatGPT with Neon
 
 Run these in `step-05-relational-databases/`:
 
@@ -22,7 +22,7 @@ Run these in `step-05-relational-databases/`:
 
 ## My decisions
 
-(my words)
+Why we keep `unit_price`: Because one is the price of the product and other is the price when product is sold.
 
 ## The walkthrough: from a spreadsheet to 3NF
 
@@ -94,6 +94,6 @@ Practice:
 
 ## Reflection
 
-- What I learned:
+- What I learned: Somebody could update some of the 51 rows and miss others, so the same customer would have two cities and nobody would know which one is right.
 - What was hard, and how I got past it: I didnt stuck but yes , testing took more time.
-- What I will learn next on my own:
+- What I will learn next on my own: Neon Production
