@@ -1,0 +1,13 @@
+-- An index that finds the nearest vectors without comparing the question with every row.
+-- HNSW is a graph: a search walks from neighbour to neighbour, so it is fast on large
+-- tables, but it can miss a row. vector_cosine_ops must match the <=> in the queries.
+--
+-- Today Postgres doesn't use it, and is right: a company has a few dozen passages, and
+-- the primary key finds those at once and compares them exactly. It starts to matter at
+-- tens of thousands of passages. "npm run explain:index" shows which plan is chosen.
+--
+-- One index holds every company's passages, and the company filter runs after it. For a
+-- small company, the nearest rows of the whole table may all belong to others, and the
+-- search would come back with too few. src/search.ts turns on hnsw.iterative_scan, so
+-- the walk goes on until there are enough rows of the right company.
+CREATE INDEX policy_passages_by_meaning ON policy_passages USING hnsw (embedding vector_cosine_ops);

@@ -1,0 +1,41 @@
+# Runs Step 08's tests and its retrieval check on every push that changes the step.
+# It uses the test embedder and a throwaway Postgres, so it needs no secrets at all.
+name: Step 08
+
+on:
+  push:
+    paths:
+      - "step-08-semantic-search-pgvector/**"
+      - ".github/workflows/step-08.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: step-08-semantic-search-pgvector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-08-semantic-search-pgvector/package-lock.json
+      - run: npm ci
+      # The tests start their own Postgres, so they need the programs and not a service.
+      - name: Install Postgres 18 with pgvector
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-18 postgresql-18-pgvector
+          echo "PG_BIN=/usr/lib/postgresql/18/bin" >> "$GITHUB_ENV"
+      - run: npm run typecheck
+      - run: npm test
+      # Fails when fewer right passages are found, or fewer off-topic questions are refused.
+      - run: npm run eval:retrieval:test

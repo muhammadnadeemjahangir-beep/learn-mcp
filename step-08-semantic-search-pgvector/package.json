@@ -1,0 +1,59 @@
+{
+	"name": "learn-mcp-step-08",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"deploy:first": "node scripts/first-deploy.mjs",
+		"test": "vitest run",
+		"typecheck": "cf workers types && tsc",
+		"auth:schema": "npx auth@1.7.32 generate --config scripts/auth-schema.ts --yes --output migrations/0001_better_auth.sql",
+		"connector:dev": "node --env-file=.env.step-08-dev scripts/connector.ts dev",
+		"connector:dev:retailer": "node --env-file=.env.tenant-retailer-dev scripts/connector.ts dev retailer",
+		"hyperdrive:create:retailer": "node --env-file=.env.tenant-retailer scripts/connector.ts step retailer",
+		"hyperdrive:create": "node --env-file=.env.step-08 scripts/connector.ts step",
+		"db:migrate:dev": "node --env-file=.env.step-08-dev scripts/db.ts migrate",
+		"db:migrate:step": "node --env-file=.env.step-08 scripts/db.ts migrate",
+		"db:migrate:all": "node scripts/migrate-all.ts",
+		"db:migrate:all:dev": "node scripts/migrate-all.ts dev",
+		"db:anomalies": "node --env-file=.env.step-08-dev scripts/db.ts anomalies",
+		"db:seed:dev": "node --env-file=.env.step-08-dev scripts/db.ts seed",
+		"db:seed:step": "node --env-file=.env.step-08 scripts/db.ts seed",
+		"db:seed:retailer": "node --env-file=.env.tenant-retailer scripts/db.ts seed-retailer",
+		"db:seed:retailer:dev": "node --env-file=.env.tenant-retailer-dev scripts/db.ts seed-retailer",
+		"embed:dev": "node --env-file=.env.step-08-dev scripts/embed.ts",
+		"embed:step": "node --env-file=.env.step-08 scripts/embed.ts",
+		"embed:retailer": "node --env-file=.env.tenant-retailer scripts/embed.ts",
+		"embed:retailer:dev": "node --env-file=.env.tenant-retailer-dev scripts/embed.ts",
+		"eval:retrieval": "node scripts/eval-retrieval.ts",
+		"eval:retrieval:test": "node scripts/eval-retrieval.ts test",
+		"explain:index": "node scripts/explain-index.ts",
+		"migrate:local": "cf d1 migrations apply 76c567ed-fdff-45ca-9a51-fbb99a7cd469 --local",
+		"migrate:remote": "cf d1 migrations apply 76c567ed-fdff-45ca-9a51-fbb99a7cd469"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"dependencies": {
+		"@better-auth/cimd": "1.7.32",
+		"@better-auth/mcp": "1.7.32",
+		"@better-auth/oauth-provider": "1.7.32",
+		"@modelcontextprotocol/server": "2.6.0",
+		"agents": "0.38.1",
+		"better-auth": "1.7.32",
+		"pg": "8.23.1",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.3",
+		"@cloudflare/vitest-plugin": "1.13.2",
+		"@types/node": "24.19.5",
+		"@types/pg": "8.23.1",
+		"cf": "1.4.0",
+		"typescript": "7.1.2",
+		"vite": "8.4.6",
+		"vitest": "5.1.2"
+	}
+}
