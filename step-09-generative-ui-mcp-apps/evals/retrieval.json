@@ -1,0 +1,14 @@
+[
+	{ "company": "distributor", "question": "A regular shop wants 15% off. Can I just say yes?", "expect": { "document": "Discount policy", "line": 2 } },
+	{ "company": "distributor", "question": "How much can I take off for somebody who has never bought from us before?", "expect": { "document": "Discount policy", "line": 3 } },
+	{ "company": "distributor", "question": "The shop opened the biscuits and now wants to send them back.", "expect": { "document": "Returns policy", "line": 2 } },
+	{ "company": "distributor", "question": "Some cartons arrived broken. How quickly do they have to tell us?", "expect": { "document": "Returns policy", "line": 3 } },
+	{ "company": "distributor", "question": "Do we need a signed PO before they can pay later?", "expect": { "document": "Credit terms", "line": 5 } },
+	{ "company": "distributor", "question": "How many days of annual leave do I get?", "expect": "abstain" },
+	{ "company": "retailer", "question": "What is the biggest price cut I can offer on my own?", "expect": { "document": "Discount policy", "line": 1 } },
+	{ "company": "retailer", "question": "Is cooking oil cheaper in the fasting month?", "expect": { "document": "Discount policy", "line": 4 } },
+	{ "company": "retailer", "question": "She used the shampoo once and doesn't like it. What can we do?", "expect": { "document": "Returns policy", "line": 2 } },
+	{ "company": "retailer", "question": "He lost the bill. Can he still bring it back?", "expect": { "document": "Returns policy", "line": 4 } },
+	{ "company": "retailer", "question": "What happens if a business pays us after the due date?", "expect": { "document": "Credit terms", "line": 4 } },
+	{ "company": "retailer", "question": "What time does the shop open on Sunday?", "expect": "abstain" }
+]

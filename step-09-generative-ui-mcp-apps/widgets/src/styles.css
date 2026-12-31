@@ -1,0 +1,259 @@
+/* Colours and fonts come from the chat app when it sends them. The second value in each
+   var() is for an app that doesn't, in light and in dark. */
+:root {
+	color-scheme: light dark;
+	--text: var(--color-text-primary, light-dark(#1f1f1e, #f5f4ef));
+	--muted: var(--color-text-secondary, light-dark(#5c5b57, #b8b6ae));
+	--line: var(--color-border-tertiary, light-dark(#dddbd3, #45443f));
+	--hover: var(--color-background-secondary, light-dark(#f4f3ee, #30302d));
+	--danger: var(--color-text-danger, light-dark(#a32d2d, #f09595));
+	--mark: light-dark(#257de0, #338ced);
+	--focus: var(--color-ring-primary, light-dark(#2a6fc9, #85b7eb));
+}
+
+/* A scrollbar takes width. That makes the chart smaller, so the page asks the chat app for
+   too little height, and the scrollbar stays for ever. The page can still scroll. */
+html {
+	scrollbar-width: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 12px;
+	color: var(--text);
+	font: 14px/1.45 var(--font-sans, system-ui, sans-serif);
+}
+
+p {
+	margin: 0;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.problem {
+	color: var(--danger);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+caption {
+	padding-bottom: 8px;
+	text-align: left;
+}
+
+th,
+td {
+	padding: 8px 6px;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.number {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.date {
+	white-space: nowrap;
+}
+
+tr.order {
+	cursor: pointer;
+}
+
+tr.order:hover {
+	background: var(--hover);
+}
+
+tr.details td {
+	padding-left: 24px;
+	background: var(--hover);
+}
+
+tr.details ul {
+	margin: 4px 0 0;
+	padding-left: 18px;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 1px solid var(--line);
+	border-radius: var(--border-radius-md, 8px);
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+button:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 1px;
+}
+
+/* The order number is a real button, so the row also opens from the keyboard. */
+button.open {
+	border: 0;
+	padding: 0;
+	white-space: nowrap;
+}
+
+button.open::before {
+	content: "▸";
+	display: inline-block;
+	width: 14px;
+}
+
+button.open[aria-expanded="true"]::before {
+	content: "▾";
+}
+
+.pages {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 12px;
+}
+
+.heading {
+	margin-bottom: 10px;
+}
+
+svg {
+	display: block;
+	width: 100%;
+	max-width: 640px;
+	margin: 6px 0;
+	touch-action: pan-y;
+}
+
+svg text {
+	fill: var(--muted);
+	font-size: 11px;
+}
+
+.grid {
+	stroke: var(--line);
+	stroke-width: 1;
+}
+
+.line {
+	fill: none;
+	stroke: var(--mark);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.dot {
+	fill: var(--mark);
+}
+
+.bars {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bars li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 3px 12px;
+	margin-bottom: 10px;
+}
+
+.bar {
+	grid-column: 1 / -1;
+	height: 10px;
+	min-width: 2px;
+	background: var(--mark);
+	border-radius: 0 4px 4px 0;
+}
+
+fieldset {
+	display: grid;
+	gap: 12px;
+	justify-items: start;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+label {
+	display: grid;
+	gap: 4px;
+	width: 100%;
+	min-width: 0;
+	color: var(--muted);
+}
+
+select,
+input {
+	width: 100%;
+	min-width: 0;
+	padding: 7px 8px;
+	font: inherit;
+	color: var(--text);
+	background: var(--color-background-primary, light-dark(#fff, #262624));
+	border: 1px solid var(--line);
+	border-radius: var(--border-radius-md, 8px);
+}
+
+select:focus-visible,
+input:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 1px;
+}
+
+.line-item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 84px auto;
+	gap: 8px;
+	align-items: end;
+	width: 100%;
+}
+
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+button.main {
+	color: #fff;
+	background: #1f69bd;
+	border-color: #1f69bd;
+}
+
+@media (max-width: 420px) {
+	body {
+		font-size: 13px;
+	}
+
+	th,
+	td {
+		padding: 8px 4px;
+	}
+}

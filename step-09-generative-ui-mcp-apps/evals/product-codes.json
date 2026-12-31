@@ -1,0 +1,5 @@
+[
+	{ "question": "950g", "expect": "Black Tea 950g" },
+	{ "question": "1.5L x6", "expect": "Mineral Water 1.5L x6" },
+	{ "question": "the 5L one", "expect": "Cooking Oil 5L" }
+]
